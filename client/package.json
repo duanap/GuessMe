@@ -1,0 +1,12 @@
+{
+  "name": "@guessme/client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@lucide/vue": "^1.91.0",
+    "pinia": "^3",
+    "socket.io-client": "^4.8",
+    "vue": "^3.5"
+  }
+}

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "cat",
+    "path": "assets/cards/animals/cat.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "dog",
+    "path": "assets/cards/animals/dog.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "pig",
+    "path": "assets/cards/animals/pig.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "cow",
+    "path": "assets/cards/animals/cow.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "sheep",
+    "path": "assets/cards/animals/sheep.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "horse",
+    "path": "assets/cards/animals/horse.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "donkey",
+    "path": "assets/cards/animals/donkey.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "rabbit",
+    "path": "assets/cards/animals/rabbit.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "elephant",
+    "path": "assets/cards/animals/elephant.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "giraffe",
+    "path": "assets/cards/animals/giraffe.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "rhino",
+    "path": "assets/cards/animals/rhino.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "hippo",
+    "path": "assets/cards/animals/hippo.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "camel",
+    "path": "assets/cards/animals/camel.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "zebra",
+    "path": "assets/cards/animals/zebra.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "panda",
+    "path": "assets/cards/animals/panda.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "brown-bear",
+    "path": "assets/cards/animals/brown-bear.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "lion",
+    "path": "assets/cards/animals/lion.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "tiger",
+    "path": "assets/cards/animals/tiger.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "leopard",
+    "path": "assets/cards/animals/leopard.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "wolf",
+    "path": "assets/cards/animals/wolf.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "fox",
+    "path": "assets/cards/animals/fox.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "monkey",
+    "path": "assets/cards/animals/monkey.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "kangaroo",
+    "path": "assets/cards/animals/kangaroo.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "squirrel",
+    "path": "assets/cards/animals/squirrel.webp",
+    "status": "generated",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "chicken",
+    "path": "assets/cards/animals/chicken.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "duck",
+    "path": "assets/cards/animals/duck.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "goose",
+    "path": "assets/cards/animals/goose.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "penguin",
+    "path": "assets/cards/animals/penguin.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "parrot",
+    "path": "assets/cards/animals/parrot.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "owl",
+    "path": "assets/cards/animals/owl.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "eagle",
+    "path": "assets/cards/animals/eagle.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "ostrich",
+    "path": "assets/cards/animals/ostrich.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "shark",
+    "path": "assets/cards/animals/shark.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "dolphin",
+    "path": "assets/cards/animals/dolphin.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "whale",
+    "path": "assets/cards/animals/whale.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "octopus",
+    "path": "assets/cards/animals/octopus.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "seahorse",
+    "path": "assets/cards/animals/seahorse.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "jellyfish",
+    "path": "assets/cards/animals/jellyfish.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "crab",
+    "path": "assets/cards/animals/crab.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "seal",
+    "path": "assets/cards/animals/seal.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "turtle",
+    "path": "assets/cards/animals/turtle.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "crocodile",
+    "path": "assets/cards/animals/crocodile.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "snake",
+    "path": "assets/cards/animals/snake.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "frog",
+    "path": "assets/cards/animals/frog.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "chameleon",
+    "path": "assets/cards/animals/chameleon.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "butterfly",
+    "path": "assets/cards/animals/butterfly.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "bee",
+    "path": "assets/cards/animals/bee.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  {
+    "id": "snail",
+    "path": "assets/cards/animals/snail.webp",
+    "status": "vector-fallback",
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  }
+]

@@ -1,0 +1,343 @@
+{
+  "id": "animals",
+  "name": "常见动物",
+  "version": 1,
+  "cards": [
+    {
+      "id": "cat",
+      "name": "猫",
+      "theme": "animals",
+      "group": "domestic",
+      "image": "/assets/cards/animals/cat.webp"
+    },
+    {
+      "id": "dog",
+      "name": "狗",
+      "theme": "animals",
+      "group": "domestic",
+      "image": "/assets/cards/animals/dog.webp"
+    },
+    {
+      "id": "pig",
+      "name": "猪",
+      "theme": "animals",
+      "group": "domestic",
+      "image": "/assets/cards/animals/pig.webp"
+    },
+    {
+      "id": "cow",
+      "name": "牛",
+      "theme": "animals",
+      "group": "domestic",
+      "image": "/assets/cards/animals/cow.webp"
+    },
+    {
+      "id": "sheep",
+      "name": "羊",
+      "theme": "animals",
+      "group": "domestic",
+      "image": "/assets/cards/animals/sheep.webp"
+    },
+    {
+      "id": "horse",
+      "name": "马",
+      "theme": "animals",
+      "group": "domestic",
+      "image": "/assets/cards/animals/horse.webp"
+    },
+    {
+      "id": "donkey",
+      "name": "驴",
+      "theme": "animals",
+      "group": "domestic",
+      "image": "/assets/cards/animals/donkey.webp"
+    },
+    {
+      "id": "rabbit",
+      "name": "兔子",
+      "theme": "animals",
+      "group": "domestic",
+      "image": "/assets/cards/animals/rabbit.webp"
+    },
+    {
+      "id": "elephant",
+      "name": "大象",
+      "theme": "animals",
+      "group": "large",
+      "image": "/assets/cards/animals/elephant.webp"
+    },
+    {
+      "id": "giraffe",
+      "name": "长颈鹿",
+      "theme": "animals",
+      "group": "large",
+      "image": "/assets/cards/animals/giraffe.webp"
+    },
+    {
+      "id": "rhino",
+      "name": "犀牛",
+      "theme": "animals",
+      "group": "large",
+      "image": "/assets/cards/animals/rhino.webp"
+    },
+    {
+      "id": "hippo",
+      "name": "河马",
+      "theme": "animals",
+      "group": "large",
+      "image": "/assets/cards/animals/hippo.webp"
+    },
+    {
+      "id": "camel",
+      "name": "骆驼",
+      "theme": "animals",
+      "group": "large",
+      "image": "/assets/cards/animals/camel.webp"
+    },
+    {
+      "id": "zebra",
+      "name": "斑马",
+      "theme": "animals",
+      "group": "large",
+      "image": "/assets/cards/animals/zebra.webp"
+    },
+    {
+      "id": "panda",
+      "name": "熊猫",
+      "theme": "animals",
+      "group": "large",
+      "image": "/assets/cards/animals/panda.webp"
+    },
+    {
+      "id": "brown-bear",
+      "name": "棕熊",
+      "theme": "animals",
+      "group": "large",
+      "image": "/assets/cards/animals/brown-bear.webp"
+    },
+    {
+      "id": "lion",
+      "name": "狮子",
+      "theme": "animals",
+      "group": "wild",
+      "image": "/assets/cards/animals/lion.webp"
+    },
+    {
+      "id": "tiger",
+      "name": "老虎",
+      "theme": "animals",
+      "group": "wild",
+      "image": "/assets/cards/animals/tiger.webp"
+    },
+    {
+      "id": "leopard",
+      "name": "豹子",
+      "theme": "animals",
+      "group": "wild",
+      "image": "/assets/cards/animals/leopard.webp"
+    },
+    {
+      "id": "wolf",
+      "name": "狼",
+      "theme": "animals",
+      "group": "wild",
+      "image": "/assets/cards/animals/wolf.webp"
+    },
+    {
+      "id": "fox",
+      "name": "狐狸",
+      "theme": "animals",
+      "group": "wild",
+      "image": "/assets/cards/animals/fox.webp"
+    },
+    {
+      "id": "monkey",
+      "name": "猴子",
+      "theme": "animals",
+      "group": "wild",
+      "image": "/assets/cards/animals/monkey.webp"
+    },
+    {
+      "id": "kangaroo",
+      "name": "袋鼠",
+      "theme": "animals",
+      "group": "wild",
+      "image": "/assets/cards/animals/kangaroo.webp"
+    },
+    {
+      "id": "squirrel",
+      "name": "松鼠",
+      "theme": "animals",
+      "group": "wild",
+      "image": "/assets/cards/animals/squirrel.webp"
+    },
+    {
+      "id": "chicken",
+      "name": "鸡",
+      "theme": "animals",
+      "group": "birds",
+      "image": "/assets/cards/animals/chicken.webp"
+    },
+    {
+      "id": "duck",
+      "name": "鸭",
+      "theme": "animals",
+      "group": "birds",
+      "image": "/assets/cards/animals/duck.webp"
+    },
+    {
+      "id": "goose",
+      "name": "鹅",
+      "theme": "animals",
+      "group": "birds",
+      "image": "/assets/cards/animals/goose.webp"
+    },
+    {
+      "id": "penguin",
+      "name": "企鹅",
+      "theme": "animals",
+      "group": "birds",
+      "image": "/assets/cards/animals/penguin.webp"
+    },
+    {
+      "id": "parrot",
+      "name": "鹦鹉",
+      "theme": "animals",
+      "group": "birds",
+      "image": "/assets/cards/animals/parrot.webp"
+    },
+    {
+      "id": "owl",
+      "name": "猫头鹰",
+      "theme": "animals",
+      "group": "birds",
+      "image": "/assets/cards/animals/owl.webp"
+    },
+    {
+      "id": "eagle",
+      "name": "老鹰",
+      "theme": "animals",
+      "group": "birds",
+      "image": "/assets/cards/animals/eagle.webp"
+    },
+    {
+      "id": "ostrich",
+      "name": "鸵鸟",
+      "theme": "animals",
+      "group": "birds",
+      "image": "/assets/cards/animals/ostrich.webp"
+    },
+    {
+      "id": "shark",
+      "name": "鲨鱼",
+      "theme": "animals",
+      "group": "aquatic",
+      "image": "/assets/cards/animals/shark.webp"
+    },
+    {
+      "id": "dolphin",
+      "name": "海豚",
+      "theme": "animals",
+      "group": "aquatic",
+      "image": "/assets/cards/animals/dolphin.webp"
+    },
+    {
+      "id": "whale",
+      "name": "鲸鱼",
+      "theme": "animals",
+      "group": "aquatic",
+      "image": "/assets/cards/animals/whale.webp"
+    },
+    {
+      "id": "octopus",
+      "name": "章鱼",
+      "theme": "animals",
+      "group": "aquatic",
+      "image": "/assets/cards/animals/octopus.webp"
+    },
+    {
+      "id": "seahorse",
+      "name": "海马",
+      "theme": "animals",
+      "group": "aquatic",
+      "image": "/assets/cards/animals/seahorse.webp"
+    },
+    {
+      "id": "jellyfish",
+      "name": "水母",
+      "theme": "animals",
+      "group": "aquatic",
+      "image": "/assets/cards/animals/jellyfish.webp"
+    },
+    {
+      "id": "crab",
+      "name": "螃蟹",
+      "theme": "animals",
+      "group": "aquatic",
+      "image": "/assets/cards/animals/crab.webp"
+    },
+    {
+      "id": "seal",
+      "name": "海豹",
+      "theme": "animals",
+      "group": "aquatic",
+      "image": "/assets/cards/animals/seal.webp"
+    },
+    {
+      "id": "turtle",
+      "name": "乌龟",
+      "theme": "animals",
+      "group": "other",
+      "image": "/assets/cards/animals/turtle.webp"
+    },
+    {
+      "id": "crocodile",
+      "name": "鳄鱼",
+      "theme": "animals",
+      "group": "other",
+      "image": "/assets/cards/animals/crocodile.webp"
+    },
+    {
+      "id": "snake",
+      "name": "蛇",
+      "theme": "animals",
+      "group": "other",
+      "image": "/assets/cards/animals/snake.webp"
+    },
+    {
+      "id": "frog",
+      "name": "青蛙",
+      "theme": "animals",
+      "group": "other",
+      "image": "/assets/cards/animals/frog.webp"
+    },
+    {
+      "id": "chameleon",
+      "name": "变色龙",
+      "theme": "animals",
+      "group": "other",
+      "image": "/assets/cards/animals/chameleon.webp"
+    },
+    {
+      "id": "butterfly",
+      "name": "蝴蝶",
+      "theme": "animals",
+      "group": "other",
+      "image": "/assets/cards/animals/butterfly.webp"
+    },
+    {
+      "id": "bee",
+      "name": "蜜蜂",
+      "theme": "animals",
+      "group": "other",
+      "image": "/assets/cards/animals/bee.webp"
+    },
+    {
+      "id": "snail",
+      "name": "蜗牛",
+      "theme": "animals",
+      "group": "other",
+      "image": "/assets/cards/animals/snail.webp"
+    }
+  ]
+}

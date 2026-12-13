@@ -1,0 +1,10 @@
+{
+  "name": "@guessme/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^5",
+    "socket.io": "^4.8"
+  }
+}
