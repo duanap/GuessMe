@@ -57,6 +57,7 @@ export function createPlayer(id: string, nickname: string, avatarId: string): Pl
 export interface Game {
   matchId: string
   roundIndex: number
+  finalRanks?: Map<string, number>
   first: number
   seq: number
   cards: string[]
@@ -184,8 +185,11 @@ function finish(t: Table, now: number) {
   const index = next(t, t.players.indexOf(p))
   clearTurn(g)
   if (index !== -1) return begin(t, index, now)
-  if (g.roundIndex === t.settings.rounds) t.phase = 'MATCH_RESULT'
-  else {
+  if (g.roundIndex === t.settings.rounds) {
+    const finishers = t.players.filter(present)
+    g.finalRanks = new Map(finishers.map((a) => [a.id, rank(finishers, a)]))
+    t.phase = 'MATCH_RESULT'
+  } else {
     t.phase = 'ROUND_RESULT'
     g.nextRoundAt = now + 8000
   }

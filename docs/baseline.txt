@@ -1,0 +1,99 @@
+2026-12-14T08:39:51.6912588+08:00 node v22.23.3 npm 10.9.9
+> npm ci
+
+added 316 packages, and audited 320 packages in 16s
+
+87 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+exit=0
+> npm run typecheck
+
+> guessme@1.0.0 typecheck
+> vue-tsc --noEmit
+
+exit=0
+> npm run lint
+
+> guessme@1.0.0 lint
+> eslint client/src shared/src server/src tests
+
+exit=0
+> npm test
+
+> guessme@1.0.0 test
+> vitest run tests/unit tests/integration
+
+
+ RUN  v4.1.12 <root>
+
+
+ Test Files  4 passed (4)
+      Tests  54 passed (54)
+   Start at  08:40:20
+   Duration  3.23s (transform 562ms, setup 0ms, import 3.00s, tests 745ms, environment 0ms)
+
+exit=0
+> npm run test:e2e
+
+> guessme@1.0.0 pretest:e2e
+> npm run build
+
+
+> guessme@1.0.0 build
+> tsx scripts/validate.ts && tsc -p server/tsconfig.json && vite build client
+
+48 cards verified
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 2265 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:  0.32 kB[22m
+[2mdist/[22m[35massets/index-Aawsn5oi.css  [39m[1m[2m 18.28 kB[22m[1m[22m[2m │ gzip:  5.48 kB[22m
+[2mdist/[22m[36massets/index-CBpFqP1y.js   [39m[1m[2m159.49 kB[22m[1m[22m[2m │ gzip: 57.94 kB[22m
+[32m✓ built in 1.87s[39m
+
+> guessme@1.0.0 test:e2e
+> playwright test
+
+
+Running 10 tests using 1 worker
+
+  ok  1 tests\e2e\game.spec.ts:125:3 › 2 seats, voting, responsive layout and scoring (2.9s)
+  ok  2 tests\e2e\game.spec.ts:125:3 › 4 seats, voting, responsive layout and scoring (3.3s)
+  ok  3 tests\e2e\game.spec.ts:125:3 › 8 seats, voting, responsive layout and scoring (6.0s)
+  ok  4 tests\e2e\game.spec.ts:176:1 › unconfirmed guess closes at real 30s deadline (31.2s)
+  ok  5 tests\e2e\game.spec.ts:186:1 › three rounds, quick continue, 8s auto continuation, offline recovery and voice vote (10.5s)
+  ok  6 tests\e2e\game.spec.ts:227:1 › portrait, reduced motion, keyboard, audio toggle and assets (902ms)
+  ok  7 tests\e2e\game.spec.ts:274:1 › fallback preserves animal labels when image unavailable (2.0s)
+  ok  8 tests\e2e\game.spec.ts:282:1 › five rounds, transport reconnect, separate tabs and cumulative tie (5.2s)
+  ok  9 tests\e2e\game.spec.ts:318:1 › production health endpoint and public asset boundary (43ms)
+  ok 10 tests\e2e\game.spec.ts:343:1 › manual room number, invitation privacy, readiness reset and avatar change (966ms)
+
+  10 passed (1.1m)
+exit=0
+> npm run build
+
+> guessme@1.0.0 build
+> tsx scripts/validate.ts && tsc -p server/tsconfig.json && vite build client
+
+48 cards verified
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 2265 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:  0.32 kB[22m
+[2mdist/[22m[35massets/index-Aawsn5oi.css  [39m[1m[2m 18.28 kB[22m[1m[22m[2m │ gzip:  5.48 kB[22m
+[2mdist/[22m[36massets/index-CBpFqP1y.js   [39m[1m[2m159.49 kB[22m[1m[22m[2m │ gzip: 57.94 kB[22m
+[32m✓ built in 1.59s[39m
+exit=0
+> npm audit
+found 0 vulnerabilities
+exit=0
+client/dist bytes=2099136
+dist/server bytes=25856
+dist/shared bytes=3640
+dist/content bytes=9568

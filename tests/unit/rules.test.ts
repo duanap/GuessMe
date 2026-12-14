@@ -1,4 +1,5 @@
 import { it, expect } from 'vitest'
+import { project } from '../../server/src/game/projection.js'
 import vectors from '../rule-cases.json'
 import { settingsSchema, parse, type Settings, type EventName } from '../../shared/src/protocol.js'
 import {
@@ -173,4 +174,30 @@ it('disconnected votes count, a permanent departure can close collection', () =>
   leaveMatch(t, p[3], 2)
   expect(g.question?.result).toBe('YES')
   expect(p[0].history).toHaveLength(1)
+})
+
+it.each([1, 2, 3, 4, 5, 6])('scores exactly once on personal turn %i', (index) => {
+  const { g, act, p } = setup(2)
+  for (let i = 1; i < index; i++) {
+    act('game:pass')
+    act('game:pass')
+  }
+  act('game:guess', 0, { cardId: g.cards[0] })
+  expect(p[0].score).toBe(220 - index * 20)
+  act('game:ask', 1, { mode: 'VOICE' })
+  act('game:vote', 0, { vote: 'YES' })
+  expect(g.question?.result).toBe('YES')
+  expect(() => act('game:guess', 0, { cardId: g.cards[0] })).toThrow()
+  act('game:abandon')
+  expect(p[0].score).toBe(220 - index * 20)
+})
+it('does not award a new championship when the winner closes the settled table', () => {
+  const { t, g, p, act } = setup(3)
+  leaveMatch(t, p[2], 0)
+  act('game:guess', 0, { cardId: g.cards[0] })
+  act('game:abandon')
+  const read = () => project({ ...t, revision: 1, roomCode: '000001' }, p[1].id, 0).players.map((a) => a.rank)
+  expect(read()).toEqual([1, 2, null])
+  leaveMatch(t, p[0], 0)
+  expect(read()).toEqual([1, 2, null])
 })

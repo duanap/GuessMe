@@ -1,6 +1,6 @@
 import type { Snapshot, PlayerView, GameView } from '../../../shared/src/protocol.js'
 import { check } from '../../../shared/src/protocol.js'
-import { online, present, rank, type Table } from './rules.js'
+import { online, present, type Table } from './rules.js'
 export type RoomState = Table & { roomCode: string; revision: number }
 export function project(t: RoomState, selfId: string, serverNow: number): Snapshot {
   const self = t.players.find((p) => p.id === selfId && present(p))
@@ -21,7 +21,7 @@ export function project(t: RoomState, selfId: string, serverNow: number): Snapsh
     turnCount: p.turnCount,
     identityCardId: !g || (self === p && p.status === 'ACTIVE') ? null : p.identity,
     guessedCardId: p.guessed,
-    rank: t.phase === 'MATCH_RESULT' && present(p) ? rank(t.players.filter(present), p) : null,
+    rank: t.phase === 'MATCH_RESULT' ? (g?.finalRanks?.get(p.id) ?? null) : null,
   }))
   const game: GameView | null = g
     ? {
