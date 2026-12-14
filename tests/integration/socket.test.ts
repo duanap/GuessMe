@@ -328,3 +328,69 @@ it('one last open seat, two simultaneous joins', async () => {
   expect(answers.filter((a) => a.ok)).toHaveLength(1)
   expect(answers.find((a) => !a.ok)).toMatchObject({ code: 'ROOM_FULL' })
 })
+
+it('rejects invalid clients without altering a live table or exposing private fields', async () => {
+  const all = await setup(3)
+  const s = await get(all[0]),
+    a = actor(s, all),
+    b = all.find((p) => p !== a)!
+  for (const [ev, data] of [
+    ['room:removeOffline', { targetPlayerId: s.hostId }],
+    ['game:start', {}],
+    ['room:settings', { settings: defaults }],
+  ] as const)
+    expect(await call(all[1], ev, data)).toMatchObject({ code: 'NOT_HOST' })
+  for (const bad of [
+    { playerId: a.session.playerId },
+    { roomCode: s.roomCode },
+    { score: 200 },
+    { turnId: [] },
+    { deadline: 1 },
+    { identity: 'dog' },
+  ]) {
+    const result = await call(b, 'game:pass', { ...turn(s), ...bad })
+    expect(result).toMatchObject({ code: 'INVALID_PAYLOAD' })
+    expect(Object.keys(result).sort()).toEqual(['code', 'message', 'ok'])
+  }
+  expect(await call(b, 'game:ask', { ...turn(s), mode: 'VOICE' })).toMatchObject({ code: 'NOT_YOUR_TURN' })
+  expect(await call(a, 'game:ask', { ...turn(s), mode: 'TEXT', text: '🐱'.repeat(121) })).toMatchObject({
+    code: 'INVALID_PAYLOAD',
+  })
+  expect((await get(a)).revision).toBe(s.revision)
+  ok(await call(a, 'game:ask', { ...turn(s), mode: 'VOICE' }))
+  const vote = { ...turn(s), questionId: (await get(b)).game!.question!.questionId, vote: 'NO' }
+  ok(await call(a, 'game:pass', turn(s)))
+  expect(await call(b, 'game:vote', vote)).toMatchObject({ code: 'STALE_ACTION' })
+  for (const p of all) inspect(p)
+})
+it('revokes the displaced transport including resume attempts', async () => {
+  const [old] = await setup(2)
+  const fresh = await resume(old)
+  const { roomCode, resumeToken } = old.session
+  expect(await request(old, 'room:resume', { roomCode, resumeToken })).toMatchObject({
+    code: 'INVALID_SESSION',
+  })
+  expect((await get(fresh)).selfId).toBe(old.session.playerId)
+})
+it.each([2, 3, 4, 5, 6, 7, 8])('fills %i seats, rejects newcomers and isolates rooms', async (n) => {
+  const all = await setup(n)
+  const other = await connect()
+  const payload = { actionId: 'new', nickname: '客', avatarId: 'avatar-02', settings: defaults }
+  const first = await request(other, 'room:create', payload)
+  expect(await request(other, 'room:create', payload)).toEqual(first)
+  const fake = await connect()
+  expect(
+    await request(fake, 'room:resume', {
+      roomCode: ok(first).session!.roomCode,
+      resumeToken: all[0].session.resumeToken,
+    }),
+  ).toMatchObject({ code: 'INVALID_SESSION' })
+  expect(
+    await call(fake, 'room:join', {
+      nickname: '旁观',
+      avatarId: 'avatar-01',
+      roomCode: all[0].session.roomCode,
+    }),
+  ).toMatchObject({ code: 'ROOM_IN_PROGRESS' })
+  expect((await get(all[0])).players).toHaveLength(n)
+})

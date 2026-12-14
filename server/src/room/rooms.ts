@@ -70,6 +70,7 @@ function ttl(r: Room) {
 }
 export class Rooms {
   private rooms = new Map<string, Room>()
+  private displaced = new WeakSet<Peer>()
   private bindings = new Map<Peer, Member>()
   private sources = new Map<string, number[]>()
   private leaves = new WeakMap<Peer, { id: string; revision: number }>()
@@ -190,6 +191,7 @@ export class Rooms {
       check(found, 'INVALID_SESSION')
       member = found
       if (member.peer) {
+        this.displaced.add(member.peer)
         this.bindings.delete(member.peer)
         member.peer.send('session:replaced')
       }
@@ -296,6 +298,7 @@ export class Rooms {
       const c = parse(event, raw)
       const m = this.bindings.get(peer)
       if (!m) {
+        if (c.event === 'room:resume') check(!this.displaced.has(peer), 'INVALID_SESSION')
         if (c.event === 'room:create' || c.event === 'room:join' || c.event === 'room:resume')
           return this.enter(peer, c, now)
         if (c.event === 'room:leave' && this.leaves.get(peer)?.id === c.actionId)
