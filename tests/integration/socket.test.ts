@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
 import { io, type Socket } from 'socket.io-client'
 import { afterEach, it, expect } from 'vitest'
-import { createGameServer } from '../../server/src/socket/server.js'
+import { createGameServer, sourceAddress } from '../../server/src/socket/server.js'
 import { Rooms } from '../../server/src/room/rooms.js'
 import {
   defaults,
@@ -393,4 +393,20 @@ it.each([2, 3, 4, 5, 6, 7, 8])('fills %i seats, rejects newcomers and isolates r
     }),
   ).toMatchObject({ code: 'ROOM_IN_PROGRESS' })
   expect((await get(all[0])).players).toHaveLength(n)
+})
+
+it('trusts a single validated address only on the configured local proxy hop', () => {
+  for (const remote of ['::1', '127.0.0.1', '::ffff:127.0.0.1']) {
+    expect(sourceAddress(remote, '192.0.2.1', true)).toBe('192.0.2.1')
+    expect(sourceAddress(remote, '192.0.2.1', false)).toBe(remote)
+    expect(sourceAddress(remote, 'invalid', true)).toBe(remote)
+  }
+  expect(sourceAddress('192.0.2.2', '192.0.2.1', true)).toBe('192.0.2.2')
+})
+it('shuts down active rooms and releases all bindings', async () => {
+  await setup(4)
+  await server.close()
+  expect(registry.size).toBe(0)
+  expect(registry.onlineCount).toBe(0)
+  expect(server.http.listening).toBe(false)
 })

@@ -5,6 +5,10 @@ import { Server } from 'socket.io'
 import { schemas, errors, type Ack, type EventName } from '../../../shared/src/protocol.js'
 import { Rooms, type Peer } from '../room/rooms.js'
 
+export function sourceAddress(remote: string, forwarded: string | string[] | undefined, trust: boolean) {
+  const loopback = remote === '127.0.0.1' || remote === '::1' || remote === '::ffff:127.0.0.1'
+  return trust && loopback && typeof forwarded === 'string' && isIP(forwarded) ? forwarded : remote
+}
 function limit(name: string, fallback: number) {
   const value = Number(process.env[name])
   return Number.isSafeInteger(value) && value > 0 ? value : fallback
@@ -17,6 +21,12 @@ export function createGameServer(
   }),
   allowed = process.env.ALLOWED_ORIGIN,
 ) {
+  if (
+    process.env.NODE_ENV === 'production' &&
+    (!allowed || !allowed.startsWith('https://') || new URL(allowed).origin !== allowed)
+  ) {
+    throw Error('Set ALLOWED_ORIGIN to a single HTTPS origin without a trailing slash')
+  }
   const app = express()
   app.disable('x-powered-by')
   app.use((_req, res, next) => {
@@ -45,8 +55,7 @@ export function createGameServer(
   io.on('connection', (socket) => {
     const ip = socket.handshake.headers['x-real-ip']
     const peer: Peer = {
-      source:
-        process.env.TRUST_PROXY === '1' && typeof ip === 'string' && isIP(ip) ? ip : socket.handshake.address,
+      source: sourceAddress(socket.handshake.address, ip, process.env.TRUST_PROXY === '1'),
       send(event, data) {
         socket.emit(event, data)
       },
