@@ -25,7 +25,7 @@ it('lobby capacity, resets ready, permissions, deletion and source rate', () => 
   expect(call(b, 'room:settings', { settings: defaults })).toMatchObject({ code: 'NOT_HOST' })
   ok(call(b, 'room:ready', { ready: true }))
   ok(call(a, 'room:settings', { settings: defaults }))
-  expect(call(a, 'game:start')).toMatchObject({ code: 'NOT_READY' })
+  expect(call(a, 'game:start', { lobbyVersion: 1 })).toMatchObject({ code: 'NOT_READY' })
   ok(call(b, 'room:avatar', { avatarId: 'avatar-02' }))
   expect(call(a, 'room:removeOffline', { targetPlayerId: session.playerId })).toMatchObject({
     code: 'INVALID_PAYLOAD',
@@ -85,8 +85,11 @@ it('timer fires once, survives all offline, cannot advance restarted match', () 
     act(selfId === currentPlayerId ? a : b, 'game:abandon', { matchId, roundIndex, turnId })
   }
   act(a, 'game:returnLobby', { matchId: original.matchId })
-  act(b, 'room:ready', { ready: true })
-  act(a, 'game:start')
+  act(b, 'room:ready', { ready: true, lobbyVersion: 1 })
+  expect(r.handle(a, 'game:start', { actionId: 'expired', lobbyVersion: 0 })).toMatchObject({
+    code: 'STALE_ACTION',
+  })
+  act(a, 'game:start', { lobbyVersion: 1 })
   const restarted = snapshot().game!
   expect(restarted.matchId).not.toBe(original.matchId)
   vi.advanceTimersByTime(44000)
@@ -108,4 +111,24 @@ it('allows 24 fast flips but rejects floods', () => {
   for (let i = 0; i < 48; i++) ok(rooms.handle(a, 'room:get', {}))
   expect(rooms.handle(a, 'room:get', {})).toMatchObject({ code: 'RATE_LIMITED' })
   rooms.dispose()
+})
+
+it('settings changes invalidate in-flight readiness without resetting unrelated players on join', () => {
+  const r = new Rooms(),
+    a = peer(),
+    b = peer()
+  try {
+    const create = { ...player, settings: defaults, actionId: 'new' }
+    const room = ok(r.handle(a, 'room:create', create)).session!
+    const join = { ...player, roomCode: room.roomCode, actionId: 'join' }
+    const result = r.handle(b, 'room:join', join)
+    expect(r.handle(b, 'room:join', join)).toEqual(result)
+    ok(r.handle(a, 'room:settings', { settings: { ...defaults, rounds: 1 }, actionId: 'change' }))
+    expect(r.handle(b, 'room:ready', { actionId: 'delayed', ready: true })).toMatchObject({
+      code: 'STALE_ACTION',
+    })
+    expect(ok(r.handle(a, 'room:get', {})).snapshot!.players[1].ready).toBe(false)
+  } finally {
+    r.dispose()
+  }
 })

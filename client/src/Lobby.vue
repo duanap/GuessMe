@@ -98,7 +98,7 @@ async function copy() {
         v-if="r.host"
         class="big coral"
         :disabled="!canStart || r.busy || !r.ready"
-        @click="r.send('game:start')"
+        @click="r.send('game:start', { lobbyVersion: s.lobbyVersion })"
       >
         <Play />开始游戏
       </button>
@@ -106,7 +106,7 @@ async function copy() {
         v-else
         class="big gold"
         :disabled="r.busy || !r.ready"
-        @click="r.send('room:ready', { ready: !r.me!.ready })"
+        @click="r.send('room:ready', { ready: !r.me!.ready, lobbyVersion: s.lobbyVersion })"
       >
         <Check />{{ r.me!.ready ? '取消准备' : '准备' }}
       </button>

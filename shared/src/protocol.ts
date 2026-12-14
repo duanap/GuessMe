@@ -26,6 +26,7 @@ const roomCode = z.string().regex(/^[0-9]{6}$/)
 const avatarId = z.string().regex(/^avatar-0[1-8]$/)
 const person = { nickname: line(16), avatarId }
 const action = { actionId: id }
+const lobby = { ...action, lobbyVersion: z.int().nonnegative().default(0) }
 const match = { ...action, matchId: id, roundIndex: z.int().min(1).max(5) }
 const turn = { ...match, turnId: id }
 const vote = z.enum(['YES', 'NO', 'UNSURE'])
@@ -36,11 +37,11 @@ export const schemas = {
   'room:resume': z.strictObject({ roomCode, resumeToken: z.string().regex(/^[0-9a-f]{64}$/) }),
   'room:get': z.strictObject({}),
   'room:settings': z.strictObject({ ...action, settings: settingsSchema }),
-  'room:ready': z.strictObject({ ...action, ready: z.boolean() }),
+  'room:ready': z.strictObject({ ...lobby, ready: z.boolean() }),
   'room:avatar': z.strictObject({ ...action, avatarId }),
   'room:removeOffline': z.strictObject({ ...action, targetPlayerId: id }),
   'room:leave': z.strictObject(action),
-  'game:start': z.strictObject(action),
+  'game:start': z.strictObject(lobby),
   'game:ask': z.discriminatedUnion('mode', [
     z.strictObject({ ...turn, mode: z.literal('VOICE') }),
     z.strictObject({ ...turn, mode: z.literal('TEXT'), text: line(120) }),
@@ -125,6 +126,7 @@ export interface GameView {
   lastGuess?: Guess
 }
 export interface Snapshot {
+  lobbyVersion: number
   roomCode: string
   revision: number
   serverNow: number

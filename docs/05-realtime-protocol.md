@@ -22,11 +22,11 @@ roomCode始终6位字符串；roundIndex 从1开始；座号稳定；时间Unix�
 | room:resume | roomCode,resumeToken | 凭证有效，替换旧socket绑定，返回新快照 |
 | room:get | 无 | 已绑定，获取专属快照 |
 | room:settings | settings | 房主，LOBBY |
-| room:ready | ready:boolean | 非房主，LOBBY，设定目标值 |
+| room:ready | lobbyVersion, ready:boolean | 非房主，LOBBY，设定目标值 |
 | room:avatar | avatarId | LOBBY，本人 |
 | room:removeOffline | targetPlayerId | 房主，LOBBY，仅离线非本人 |
 | room:leave | 无 | 当前成员，永久退出/撤销凭证 |
-| game:start | 无 | 房主，LOBBY，全部准备且在线，2～8人 |
+| game:start | lobbyVersion | 房主，LOBBY，全部准备且在线，2～8人 |
 | game:ask | TurnRef, mode:'VOICE' 或 'TEXT', text? | 当前玩家，ASK，文字模式必填 |
 | game:vote | TurnRef,questionId,vote | 有资格非当前玩家，VOTE |
 | game:closeVote | TurnRef,questionId | 当前玩家，VOTE；结算已有票 |
@@ -50,6 +50,7 @@ type PlayerView = {
  identityCardId: string | null; // 自己ACTIVE恒为null，其他玩家真实；大厅恒null
 };
 type Snapshot = {
+  lobbyVersion: number; // 初始 0，修改设置或返回大厅递增。准备和开始须携带对应值，缺省按 0 处理。
  roomCode: string; revision: number; serverNow: number;
  phase: 'LOBBY'|'PLAYING'|'ROUND_RESULT'|'MATCH_RESULT'|'ABORTED';
  selfId: string; hostId: string; settings: Settings; players: PlayerView[];

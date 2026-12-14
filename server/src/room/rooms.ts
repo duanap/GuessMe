@@ -37,6 +37,7 @@ interface Member {
   hits: number[]
 }
 interface Room extends RoomState {
+  lobbyVersion: number
   members: Map<string, Member>
   lastActivity: number
   timer?: NodeJS.Timeout
@@ -174,6 +175,7 @@ export class Rooms {
         members: new Map(),
         game: null,
         revision: 0,
+        lobbyVersion: 0,
         pausedAt: null,
         lastActivity: now,
       }
@@ -257,6 +259,7 @@ export class Rooms {
       check(c.matchId === r.game?.matchId, 'STALE_ACTION')
       check(r.phase === 'ABORTED' || r.phase === 'MATCH_RESULT', 'INVALID_PHASE')
       r.phase = 'LOBBY'
+      r.lobbyVersion++
       r.game = null
       r.players = r.players.filter(present)
       for (const a of r.players)
@@ -264,6 +267,8 @@ export class Rooms {
       return
     }
     check(r.phase === 'LOBBY', 'INVALID_PHASE')
+    if (c.event === 'room:ready' || c.event === 'game:start')
+      check(c.lobbyVersion === r.lobbyVersion, 'STALE_ACTION')
     switch (c.event) {
       case 'room:ready':
         check(p.id !== r.hostId, 'INVALID_PHASE')
@@ -276,6 +281,7 @@ export class Rooms {
         check(c.settings.capacity >= r.players.length, 'INVALID_PAYLOAD')
         if (JSON.stringify(r.settings) !== JSON.stringify(c.settings)) {
           r.settings = c.settings
+          r.lobbyVersion++
           for (const a of r.players) a.ready = a.id === r.hostId
         }
         break

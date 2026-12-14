@@ -1,7 +1,7 @@
 import type { Snapshot, PlayerView, GameView } from '../../../shared/src/protocol.js'
 import { check } from '../../../shared/src/protocol.js'
 import { online, present, type Table } from './rules.js'
-export type RoomState = Table & { roomCode: string; revision: number }
+export type RoomState = Table & { roomCode: string; revision: number; lobbyVersion?: number }
 export function project(t: RoomState, selfId: string, serverNow: number): Snapshot {
   const self = t.players.find((p) => p.id === selfId && present(p))
   check(self, 'INVALID_SESSION')
@@ -72,6 +72,7 @@ export function project(t: RoomState, selfId: string, serverNow: number): Snapsh
   return {
     roomCode: t.roomCode,
     revision: t.revision,
+    lobbyVersion: t.lobbyVersion ?? 0,
     serverNow,
     phase: t.phase,
     selfId,
