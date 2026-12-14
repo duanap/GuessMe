@@ -51,6 +51,12 @@ watch(
     timer = window.setTimeout(() => (feedback.value = ''), 2300)
   },
 )
+watch(
+  () => g.value?.stage,
+  (stage) => {
+    if (stage === 'VOTE' && modal.value === 'history') modal.value = ''
+  },
+)
 function select(id: string) {
   if (choosing.value) {
     chosen.value = id
@@ -112,8 +118,7 @@ const prompt = computed(() => {
         }}{{ game.seconds === null ? '不限时' : game.seconds + '秒' }}</strong
       >
       <button v-if="q" class="question" @click="modal = 'question'">
-        <span>{{ q.text || '语音提问' }}</span
-        ><b v-if="q.result"
+        <span>{{ q.text || '语音提问' }}</span><b v-if="q.result"
           >→ {{ votes[q.result] }} (是{{ q.counts!.YES }} 否{{ q.counts!.NO }} ？{{ q.counts!.UNSURE }})</b
         >
       </button>
@@ -133,7 +138,7 @@ const prompt = computed(() => {
     </section>
     <div class="tools">
       <b><Layers />剩余候选 {{ 24 - g.myExcludedIds.length }} 张</b>
-      <span class="hint">{{
+      <span v-if="feedback" class="feedback" role="status">{{ feedback }}</span><span v-else class="hint">{{
         choosing
           ? '已排除的牌也能猜'
           : me.status === 'ACTIVE'
@@ -188,8 +193,11 @@ const prompt = computed(() => {
       >
       <span v-else>等待 {{ actor.seat }} 号行动 · 你可以继续排除候选牌</span>
     </footer>
-    <div v-if="feedback" class="feedback" role="status">{{ feedback }}</div>
+
     <Modal v-if="modal === 'ask'" title="提一个是非题" @close="modal = ''">
+      <small
+        >{{ game.seconds === null ? '不限时' : '剩余 ' + game.seconds + ' 秒' }} · 本回合只能问一次</small
+      >
       <form @submit.prevent="ask('TEXT')">
         <label>文字问题<input v-model="question" placeholder="例如，我会飞吗？" required /></label>
         <button

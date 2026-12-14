@@ -404,7 +404,8 @@ dialog,
 }
 dialog {
   width: min(92vw, 480px);
-  max-height: 90dvh;
+  max-height: min(90dvh, var(--visible-height, 90dvh));
+  overflow: auto;
   padding-bottom: 26px;
   overscroll-behavior: contain;
 }
@@ -473,8 +474,7 @@ input {
   outline: 3px solid #456940;
   outline-offset: 1px;
 }
-.toast,
-.feedback {
+.toast {
   position: fixed;
   left: 50%;
   top: 10%;
@@ -775,3 +775,40 @@ input {
     scroll-behavior: auto !important;
   }
 }
+
+.playing .toast:not(.connecting) {
+  top: env(safe-area-inset-top);
+  padding: 6px 14px;
+  pointer-events: none;
+  font-size: 14px;
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  dialog {
+    padding: 12px 18px 18px;
+  }
+  dialog header {
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  dialog h2 {
+    font-size: 18px;
+  }
+  dialog .animal {
+    height: 84px;
+  }
+  dialog p {
+    margin: 0.5em 0;
+    font-size: 14px;
+  }
+  dialog form {
+    gap: 6px;
+  }
+  dialog .wide {
+    margin-top: 6px;
+  }
+  .tools .feedback {
+    font-size: 12px;
+  }
+}
+
+dialog > small + form {margin-top:10px}

@@ -41,6 +41,7 @@ async function lobby(browser: Browser, n: number, rounds = 1) {
     await btn(host, '知道了').click()
   }
   await btn(host, '创建房间').click()
+  if (n === 4) await shot(host, 'create')
   await host.getByLabel('昵称').fill('一只橘子')
   await host.getByLabel('房间容量').selectOption(String(n))
   await btn(host, '确认创建').click()
@@ -52,6 +53,7 @@ async function lobby(browser: Browser, n: number, rounds = 1) {
     const p = await make(browser)
     await p.goto('/?room=' + room)
     await expect(p.getByLabel('房间号')).toHaveValue(room)
+    if (n === 4 && i === 1) await shot(p, 'join')
     await p.getByLabel('昵称').fill(names[i])
     await btn(p, '头像 ' + (i + 1)).click()
     await btn(p, '确认加入').click()
@@ -117,6 +119,8 @@ async function guess(host: Page, wrong = false) {
     ? a.locator('.card:not(:has([data-card="' + id + '"]))').first()
     : btn(a, '选择' + card.name)
   await choice.click()
+  if (clients.length === 4 && !wrong && (await a.locator('.players article').count()) === 4)
+    await shot(a, 'confirm')
   await btn(a, '确认猜测').click()
   await expect(a.locator('dialog')).toHaveCount(0)
   await expect(host.locator('.current[data-seat="' + (clients.indexOf(a) + 1) + '"]')).toHaveCount(0)
@@ -135,6 +139,8 @@ for (const n of [2, 4, 8])
     await expect(others[0].locator('.excluded')).toHaveCount(0)
     await btn(a, '提问').click()
     if (n === 2) {
+      await a.getByLabel('文字问题').fill('我会飞吗？')
+      await shot(a, 'ask')
       await a.getByLabel('文字问题').fill('<b>我会飞吗？</b>')
       await btn(a, '发送问题').click()
       await expect(others[0].locator('.question span')).toHaveText('<b>我会飞吗？</b>')
@@ -170,6 +176,7 @@ for (const n of [2, 4, 8])
       await btn(clients[1], '退出房间').click()
       await btn(clients[1], '确认退出').click()
       await expect(host.getByText('对局已中止')).toBeVisible()
+      await expect(clients[1].locator('dialog')).toHaveCount(0)
     }
   })
 
@@ -370,4 +377,46 @@ test('manual room number, invitation privacy, readiness reset and avatar change'
   await btn(b, '准备').click()
   await btn(host, '开始游戏').click()
   await expect(host.locator('.prompt')).toContainText('不限时')
+})
+
+test('mobile toolbar resize, keyboard-height dialog, long question, cancelled guess and new vote', async ({
+  browser,
+}) => {
+  const host = await lobby(browser, 2)
+  const a = await active(host),
+    b = clients.find((p) => p !== a)!
+  for (const p of clients) await p.setViewportSize({ width: 667, height: 320 })
+  await btn(a, '猜测答案').tap()
+  await a.locator('.card').first().tap()
+  await btn(a, '重新选').tap()
+  await btn(a, '取消选择').tap()
+  await btn(b, '提问记录').tap()
+  await btn(a, '提问').tap()
+  await a.setViewportSize({ width: 667, height: 220 })
+  const input = a.getByLabel('文字问题')
+  await input.fill('我会飞吗'.repeat(30))
+  await expect(input).toBeInViewport()
+  await btn(a, '发送问题').tap()
+  await expect(b.locator('dialog')).toHaveCount(0)
+  await btn(b, '不确定').tap()
+  await expect(a.locator('.question')).toContainText('不确定')
+  await a.setViewportSize({ width: 667, height: 375 })
+  await a.locator('.question').tap()
+  await expect(a.getByText('我会飞吗'.repeat(30), { exact: true }).last()).toBeVisible()
+  await btn(a, '返回牌桌').tap()
+  await expect(btn(a, '猜测答案')).toBeEnabled()
+})
+test('lost in-memory room clears recovery and explains restart', async ({ browser }) => {
+  const p = await make(browser)
+  await p.goto('/')
+  await p.evaluate(() =>
+    localStorage.setItem(
+      'guessme',
+      JSON.stringify({ roomCode: '000000', playerId: 'expired', resumeToken: '0'.repeat(64) }),
+    ),
+  )
+  await p.reload()
+  await expect(p.locator('.error')).toContainText('服务重启')
+  expect(await p.evaluate(() => localStorage.getItem('guessme'))).toBeNull()
+  await expect(btn(p, '创建房间')).toBeEnabled()
 })

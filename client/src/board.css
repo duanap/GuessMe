@@ -245,7 +245,12 @@ button.card:disabled {
 .feedback {
   animation: pop 0.65s;
   pointer-events: none;
-  top: 23%;
+  color: #485e32;
+  font-weight: bold;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 @keyframes pop {
   0% {

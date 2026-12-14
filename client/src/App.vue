@@ -11,6 +11,12 @@ const r = useRoom(),
   ui = useUi()
 const modal = ref('')
 watch([() => r.s?.phase, () => r.s?.game?.turnId], () => (modal.value = ''))
+watch(
+  () => r.s?.game?.stage,
+  (stage) => {
+    if (stage === 'VOTE' && modal.value === 'rules') modal.value = ''
+  },
+)
 </script>
 <template>
   <div class="app" :class="{ playing: r.s?.phase === 'PLAYING' }">

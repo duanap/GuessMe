@@ -48,11 +48,7 @@ function submit() {
       <div><Layers /><b>48 种动物</b><small>每轮随机抽取 24 张</small></div>
       <div><MessagesSquare /><b>语音或文字</b><small>可搭配微信、QQ 通话</small></div>
     </footer>
-    <Modal
-      v-if="mode"
-      :title="mode === 'create' ? '创建房间' : '加入房间'"
-      @close="closeDialog"
-    >
+    <Modal v-if="mode" :title="mode === 'create' ? '创建房间' : '加入房间'" @close="closeDialog">
       <form @submit.prevent="submit">
         <label v-if="mode === 'join'"
           >房间号<input
@@ -66,17 +62,21 @@ function submit() {
         <label
           >昵称<input v-model="name" autofocus required autocomplete="nickname" placeholder="1～16 个字符"
         /></label>
+        <small v-if="Array.from(name.trim()).length > 16" class="error">昵称最多 16 个字符</small>
         <b>选择头像</b><Avatars v-model="face" />
         <label v-if="mode === 'create'"
           >房间容量<select v-model="capacity">
             <option v-for="n in 7" :key="n" :value="n + 1">{{ n + 1 }} 人</option>
           </select></label
         >
-        <button type="submit" class="green wide" :disabled="!r.ready || r.busy || !name.trim()">
+        <button
+          type="submit"
+          class="green wide"
+          :disabled="!r.ready || r.busy || !name.trim() || Array.from(name.trim()).length > 16"
+        >
           {{ r.busy ? '正在进入…' : mode === 'create' ? '确认创建' : '确认加入' }}
         </button>
       </form></Modal
     >
   </main>
 </template>
-

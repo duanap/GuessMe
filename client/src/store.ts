@@ -1,5 +1,5 @@
 import { io } from 'socket.io-client'
-import { computed, ref, shallowRef } from 'vue'
+import { computed, ref, shallowRef, onScopeDispose } from 'vue'
 import { defineStore } from 'pinia'
 import { errors } from '../../shared/src/messages'
 import { type Ack, type EventName, type Session, type Snapshot } from '../../shared/src/protocol'
@@ -75,7 +75,7 @@ export const useRoom = defineStore('room', () => {
     error = ref('')
   const me = computed(() => s.value?.players.find((p) => p.id === s.value!.selfId))
   const host = computed(() => !!s.value && s.value.hostId === s.value.selfId)
-  const invited = new URLSearchParams(location.search).get('room')
+  const invited = ref(new URLSearchParams(location.search).get('room'))
   let session: Session | undefined
   try {
     session = JSON.parse(storage.get('guessme') || 'null') ?? undefined
@@ -132,6 +132,7 @@ export const useRoom = defineStore('room', () => {
         return false
       }
       if (ack.data.session) {
+        invited.value = null
         session = ack.data.session
         storage.set('guessme', JSON.stringify(session))
         history.replaceState(null, '', location.pathname)
@@ -173,6 +174,13 @@ export const useRoom = defineStore('room', () => {
   }
   document.addEventListener('visibilitychange', refresh)
   window.addEventListener('pageshow', refresh)
+  onScopeDispose(() => {
+    document.removeEventListener('visibilitychange', refresh)
+    window.removeEventListener('pageshow', refresh)
+    socket.off()
+    socket.disconnect()
+    generation++
+  })
   socket.connect()
   return { s, me, host, ready, busy, error, send, offset, invited, reconnect }
 })
