@@ -1,12 +1,14 @@
 # Guess Me 1.0.0 本地验收
 
-2026-12-13，Windows，Node 22.23.3、npm 10.9.9、TypeScript 5.9.3、Vue 3.5.47、Socket.IO 4.8.4、Vitest 4.1.12、Playwright 1.65.0，Chromium 158.0.8127.18。分支 `codex/guessme-v1`。详见 [命令输出](verification.txt) 和 [复现步骤](../README.md)。
+2026-12-14，Windows，Node 22.23.3、npm 10.9.9、TypeScript 5.9.3、Vue 3.5.47、Socket.IO 4.8.4、Vitest 4.1.12、Playwright 1.65.0，Chromium 158.0.8127.18。分支 `codex/guessme-v1-release-audit`。详见 [命令输出](verification.txt) 和 [复现步骤](../README.md)。
 
 ## 最终结果
 
-干净安装、类型检查、ESLint、生产构建、启动及健康检查全部通过。Vitest 4 个文件共 54 项全部通过，Playwright 10 项全部通过，另有独立的开发模式冒烟验证。npm audit 在本次锁定的版本中报告 0 项已知漏洞。PM2 配置通过 Node 语法检查。
+干净安装、类型检查、ESLint、生产构建、启动及健康检查全部通过。Vitest 4 个文件共 74 项全部通过，Playwright 14 项全部通过，另有本地生产入口冒烟验证。npm audit 在本次锁定的版本中报告 0 项已知漏洞。PM2 配置通过 Node 语法检查。
 
-## 分阶段实现记录
+详见 [此次发布前审阅与回归](RELEASE_AUDIT.md) 和 [本次修复前重跑的基线](baseline.txt)。新增截图见 [创建](screenshots/create.png)、[加入](screenshots/join.png)、[提问](screenshots/ask.png)、[确认猜测](screenshots/confirm.png)。
+
+## 初版分阶段实现记录
 
 | 阶段 | 交付和证据 |
 | --- | --- |
@@ -38,7 +40,13 @@
 
 其他截图见 [首页](screenshots/home.png)、[竖屏首页](screenshots/portrait-home.png)、[大厅](screenshots/lobby.png)、[手机投票](screenshots/voting.png)、[轮间](screenshots/round.png)、[最终结算](screenshots/ranking.png)。
 
-回归期间修复了小屏玩家栏覆盖回合提示、切换标签页后凭证被误清理、格式化后首页模板编译失败等问题。调整浏览器断言，在确认服务端完成轮转后再操作，并允许最终结算清除行动者。
+初版回归期间修复了小屏玩家栏覆盖回合提示、切换标签页后凭证被误清理、格式化后首页模板编译失败等问题。调整浏览器断言，在确认服务端完成轮转后再操作，并允许最终结算清除行动者。
+
+## 此次专项回归
+
+- 2 至 8 人逐个容量实测，2、4、8 人完成联机对局。核对每个分数档、完成后投票、终局退出锁榜、三次连续重开、旧设置请求失效。
+- 非房主权限、造假字段、过期问题、跨房凭证、旧传输恢复和代理地址检查通过。浏览器断线与页面恢复、失效房间提示、长问题与取消猜测通过。
+- 新增缩高窗口和音效调用检查。静态资源逐字节比对，48 张牌和 8 张头像解码。实际访问本地构建服务，校验健康响应、全部静态文件、WebSocket 和模拟终止。
 
 ## 已知边界
 
