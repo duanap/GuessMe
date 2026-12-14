@@ -36,27 +36,41 @@ export const useUi = defineStore('ui', () => {
   const sound = ref(storage.get('sound') === 'on'),
     notice = ref('')
   let timer: number
-  const playing = new Set<HTMLAudioElement>()
+  let current: HTMLAudioElement | undefined
+  function stop() {
+    current?.pause()
+    current = undefined
+  }
+  onScopeDispose(() => {
+    clearTimeout(timer)
+    stop()
+  })
   function notify(text: string) {
     notice.value = text
     clearTimeout(timer)
     timer = window.setTimeout(() => (notice.value = ''), 3500)
   }
-  function play(name: string) {
+  function play(name: 'click' | 'correct' | 'wrong' | 'turn' | 'round-end' | 'flip', eventId?: string) {
+    if (eventId) {
+      if (storage.get('lastSound:' + name) === eventId) return
+      storage.set('lastSound:' + name, eventId)
+    }
     if (!sound.value) return
+    stop()
     const audio = new Audio('/assets/audio/' + name + '.mp3')
     audio.volume = 0.32
-    playing.add(audio)
-    audio.onended = () => playing.delete(audio)
-    audio.play().catch(() => playing.delete(audio))
+    current = audio
+    const release = () => {
+      if (current === audio) current = undefined
+    }
+    audio.onended = release
+    audio.play().catch(release)
   }
   function toggle() {
     sound.value = !sound.value
     storage.set('sound', sound.value ? 'on' : 'off')
-    if (!sound.value) {
-      for (const audio of playing) audio.pause()
-      playing.clear()
-    } else play('click')
+    if (!sound.value) stop()
+    else play('click')
   }
   return { notify, sound, play, toggle, notice }
 })

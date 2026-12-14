@@ -9,7 +9,7 @@ const players = computed(() => [...r.s!.players].sort((a, b) => (a.rank ?? 99) -
 game.now = Date.now()
 const timer = setInterval(() => (game.now = Date.now()), 200)
 onUnmounted(() => clearInterval(timer))
-useUi().play('round-end')
+useUi().play('round-end', [game.g.matchId, game.g.roundIndex, phase.value].join(':'))
 </script>
 <template>
   <main class="results panel">

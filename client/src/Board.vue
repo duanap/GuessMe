@@ -46,7 +46,7 @@ watch(
       (last.correct
         ? '猜对了！ +' + last.points + ' 分'
         : '猜了' + animals[last.guessedCardId].name + '，答案是' + animals[last.actualCardId].name)
-    ui.play(last.correct ? 'correct' : 'wrong')
+    ui.play(last.correct ? 'correct' : 'wrong', last.eventId)
     clearTimeout(timer)
     timer = window.setTimeout(() => (feedback.value = ''), 2300)
   },

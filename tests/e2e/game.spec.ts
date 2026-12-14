@@ -270,7 +270,10 @@ test('portrait, reduced motion, keyboard, audio toggle and assets', async ({ bro
         await audio.close()
       }
     },
-    deck.cards.map((c) => c.image),
+    [
+      ...deck.cards.map((c) => c.image),
+      ...Array.from({ length: 8 }, (_, i) => '/assets/avatars/avatar-0' + (i + 1) + '.webp'),
+    ],
   )
   await btn(p, '加入房间').click()
   await p.getByLabel('房间号').fill('000000')
@@ -419,4 +422,47 @@ test('lost in-memory room clears recovery and explains restart', async ({ browse
   await expect(p.locator('.error')).toContainText('服务重启')
   expect(await p.evaluate(() => localStorage.getItem('guessme'))).toBeNull()
   await expect(btn(p, '创建房间')).toBeEnabled()
+})
+
+test('audio events never overlap, do not replay on refresh and obey mute', async ({ browser }) => {
+  const host = await lobby(browser, 2)
+  for (const p of clients) {
+    await p.evaluate(() => {
+      const orig = HTMLMediaElement.prototype.play
+      const media = new Set<HTMLMediaElement>()
+      HTMLMediaElement.prototype.play = function () {
+        if ([...media].some((m) => !m.paused && !m.ended)) document.body.dataset.overlap = 'yes'
+        media.add(this)
+        document.body.dataset.cues = (document.body.dataset.cues || '') + this.src.split('/').pop() + ','
+        return orig.call(this)
+      }
+    })
+    await btn(p, '开启音效').click()
+  }
+  await host.locator('.card').first().click()
+  await expect(host.locator('body')).toHaveAttribute('data-cues', /flip/)
+  await guess(host)
+  await expect(host.locator('body')).toHaveAttribute('data-cues', /correct/)
+  const second = await active(host)
+  await expect(second.locator('body')).toHaveAttribute('data-cues', /turn/)
+  await guess(host, true)
+  for (const p of clients) {
+    await expect(p.locator('body')).toHaveAttribute('data-cues', /round-end/)
+    await expect(p.locator('body')).not.toHaveAttribute('data-overlap', 'yes')
+  }
+  await host.reload()
+  await expect(host.locator('.results')).toBeVisible()
+  expect(
+    await host.evaluate(() => performance.getEntriesByType('resource').some((r) => r.name.endsWith('.mp3'))),
+  ).toBe(false)
+  await btn(host, '关闭音效').click()
+})
+
+test('wrong answer cue is sent before play continues', async ({ browser }) => {
+  const host = await lobby(browser, 2)
+  await btn(host, '开启音效').click()
+  const requested = host.waitForRequest('**/wrong.mp3')
+  await guess(host, true)
+  await requested
+  await expect(host.locator('.current')).toHaveCount(1)
 })

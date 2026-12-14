@@ -410,3 +410,24 @@ it('shuts down active rooms and releases all bindings', async () => {
   expect(registry.onlineCount).toBe(0)
   expect(server.http.listening).toBe(false)
 })
+
+it('three consecutive rematches discard all old state and delayed match commands', async () => {
+  const all = await setup(2),
+    [a, b] = all
+  for (let i = 1; i <= 3; i++) {
+    const initial = await get(a)
+    for (let j = 0; j < 2; j++) {
+      const s = await get(a)
+      const acting = actor(s, all)
+      ok(await call(acting, 'game:guess', { ...turn(s), cardId: s.game!.candidateIds[0] }))
+    }
+    ok(await call(a, 'game:returnLobby', { matchId: initial.game!.matchId }))
+    const lobby = await get(b)
+    expect(lobby.players.every((p) => p.score === 0 && p.identityCardId === null)).toBe(true)
+    expect(lobby.lobbyVersion).toBe(i)
+    ok(await call(b, 'room:ready', { ready: true, lobbyVersion: i }))
+    ok(await call(a, 'game:start', { lobbyVersion: i }))
+    expect(await call(a, 'game:pass', turn(initial))).toMatchObject({ code: 'STALE_ACTION' })
+    expect((await get(a)).game!.lastGuess).toBeUndefined()
+  }
+})
